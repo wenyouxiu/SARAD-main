@@ -1,0 +1,57 @@
+_target_: src.models.sar76_module.SAR76Module
+
+optimizer:
+  _target_: torch.optim.Adam
+  _partial_: true
+  lr: 0.0007
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.StepLR
+  _partial_: true
+  step_size: 1
+  gamma: 0.5
+
+net:
+  _target_: src.models.components.sar76_bg_value_gate.SAR76BGValueGate
+  input_size: ${data.input_size}
+  window_size: ${data.window_size}
+  model_size: 512
+  num_layers: 3
+  num_heads: 8
+  num_patches: 2
+  detector_size: 64
+  dropout: 0.1
+  is_diagnoal_masked: false
+  background_path: null
+  background_momentum: 0.98
+  ignore_self_assoc: true
+  background_memory_size: 4
+  background_temperature: 0.05
+  background_init_noise: 0.01
+  hard_background_match: true
+  return_bg_distance: true
+  value_branch_hidden_size: 128
+  return_value_distance: true
+
+recon_weight: 1.0
+diver_weight: 0.0
+detec_weight: 100
+bg_weight: 20
+value_weight: 20
+recon_scores: 0.0
+detec_scores: 1.0
+bg_scores: 1.0
+bg_recon_scores: 1.0
+bg_distance_scores: 0.0
+value_scores: 1.0
+value_recon_scores: 1.0
+value_distance_scores: 0.0
+score_normalization: zscore
+score_fusion: gated
+score_positive_only: false
+
+compile: false
+
+dataset: ${data.dataset}
+
+output_dir: ${paths.output_dir}

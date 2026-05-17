@@ -1,0 +1,32 @@
+_target_: src.models.sar76_relation_recon_drift_module.SAR76RelationReconDriftModule
+
+optimizer:
+  _target_: torch.optim.Adam
+  _partial_: true
+  lr: 0.0007
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.StepLR
+  _partial_: true
+  step_size: 1
+  gamma: 0.5
+
+net:
+  _target_: src.models.components.sar76_relation_recon_drift.SAR76RelationReconDrift
+  input_size: ${data.input_size}
+  window_size: ${data.window_size}
+  model_size: 512
+  num_layers: 3
+  num_heads: 8
+  num_patches: 2
+  detector_size: 64
+  dropout: 0.1
+  is_diagnoal_masked: false
+  relation_hidden_size: 128
+
+recon_weight: 1.0
+detec_weight: 100.0
+
+compile: false
+dataset: ${data.dataset}
+output_dir: ${paths.output_dir}

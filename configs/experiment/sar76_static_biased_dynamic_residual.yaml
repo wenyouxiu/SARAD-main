@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_static_biased_dynamic_residual
+
+tags: ["sar76_static_biased_dynamic_residual"]
+
+task_name: "sar76_static_biased_dynamic_residual"

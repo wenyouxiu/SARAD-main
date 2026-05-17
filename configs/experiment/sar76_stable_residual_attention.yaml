@@ -1,0 +1,12 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_stable_residual_attention
+
+tags: ["sar76_stable_residual_attention"]
+
+logger:
+  wandb:
+    project: "sar76_stable_residual_attention"
+
+task_name: "sar76_stable_residual_attention"

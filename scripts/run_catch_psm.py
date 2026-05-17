@@ -1,0 +1,56 @@
+import json
+import os
+import subprocess
+import sys
+
+
+def main():
+    root = r"D:\projects\code_recur\SARAD\tmp\CATCH\CATCH-master"
+    params = {
+        "Mlr": 0.001,
+        "auxi_lambda": 0.01,
+        "batch_size": 128,
+        "cf_dim": 16,
+        "d_ff": 32,
+        "d_model": 16,
+        "dc_lambda": 0.05,
+        "dropout": 0.3,
+        "e_layers": 1,
+        "head_dim": 32,
+        "inference_patch_size": 96,
+        "lr": 0.005,
+        "n_heads": 4,
+        "num_epochs": 3,
+        "patch_size": 16,
+        "patch_stride": 8,
+        "score_lambda": 0.5,
+        "seq_len": 192,
+    }
+
+    cmd = [
+        sys.executable,
+        "./scripts/run_benchmark.py",
+        "--config-path",
+        "unfixed_detect_score_multi_config.json",
+        "--data-name-list",
+        "PSM.csv",
+        "--model-name",
+        "catch.CATCH",
+        "--model-hyper-params",
+        json.dumps(params, separators=(",", ":")),
+        "--gpus",
+        "0",
+        "--num-workers",
+        "1",
+        "--timeout",
+        "60000",
+        "--save-path",
+        "score/CATCH",
+    ]
+
+    completed = subprocess.run(cmd, cwd=root)
+    raise SystemExit(completed.returncode)
+
+
+if __name__ == "__main__":
+    main()

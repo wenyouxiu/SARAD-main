@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_state_conditioned_residual_transition
+
+tags: ["sar76_state_conditioned_residual_transition"]
+
+task_name: "sar76_state_conditioned_residual_transition"

@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_subsystem_edge_transition
+
+tags: ["sar76_subsystem_edge_transition"]
+
+task_name: "sar76_subsystem_edge_transition"

@@ -1,0 +1,32 @@
+_target_: src.models.icdiffad_module.ICDiffADModule
+
+optimizer:
+  _target_: torch.optim.Adam
+  _partial_: true
+  lr: 0.001
+  weight_decay: 0.0
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.StepLR
+  _partial_: true
+  step_size: 10
+  gamma: 0.5
+
+net:
+  _target_: src.models.components.icdiffad.ICDiffADNet
+  input_size: ${data.input_size}
+  base_channels: 64
+  channel_mults: [1, 2, 4]
+  time_dim: 128
+  dropout: 0.0
+
+diffusion_steps: 64
+target_snr_db: -5.0
+schedule_power: 1.25
+sic_sigma: 2.0
+sic_kernel_size: 9
+sic_delta: 0.000001
+
+compile: false
+dataset: ${data.dataset}
+output_dir: ${paths.output_dir}

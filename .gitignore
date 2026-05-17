@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Envs
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / outputs
+logs/
+output/
+outputs/
+wandb/
+lightning_logs/
+
+# Checkpoints / weights
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Cache / temp
+.cache/
+tmp/
+temp/
+
+# Data files you probably do not want in git
+data/

@@ -1,0 +1,11 @@
+# @package _global_
+
+defaults:
+  - override /model: icdiffad
+
+tags: ["icdiffad"]
+
+logger:
+  csv: {}
+
+task_name: "icdiffad"

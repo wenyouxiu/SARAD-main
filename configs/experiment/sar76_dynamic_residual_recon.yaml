@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_dynamic_residual_recon
+
+tags: ["sar76_dynamic_residual_recon"]
+
+task_name: "sar76_dynamic_residual_recon"

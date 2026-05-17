@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_residual_edge_transition_recon
+
+tags: ["sar76_residual_edge_transition_recon"]
+
+task_name: "sar76_residual_edge_transition_recon"

@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_graph_recon_m2n2_static
+
+tags: ["sar76_graph_recon_m2n2_static"]
+
+task_name: "sar76_graph_recon_m2n2_static"

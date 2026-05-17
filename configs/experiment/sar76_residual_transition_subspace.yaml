@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_residual_transition_subspace
+
+tags: ["sar76_residual_transition_subspace"]
+
+task_name: "sar76_residual_transition_subspace"

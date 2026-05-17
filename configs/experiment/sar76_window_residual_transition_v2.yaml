@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_window_residual_transition_v2
+
+tags: ["sar76_window_residual_transition_v2"]
+
+task_name: "sar76_window_residual_transition_v2"

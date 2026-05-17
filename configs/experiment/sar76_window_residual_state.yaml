@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_window_residual_state
+
+tags: ["sar76_window_residual_state"]
+
+task_name: "sar76_window_residual_state"

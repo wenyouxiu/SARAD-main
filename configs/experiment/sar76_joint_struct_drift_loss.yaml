@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_joint_struct_drift_loss
+
+tags: ["sar76_joint_struct_drift_loss"]
+
+task_name: "sar76_joint_struct_drift_loss"

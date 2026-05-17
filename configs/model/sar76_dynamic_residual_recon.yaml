@@ -1,0 +1,36 @@
+_target_: src.models.sar76_dynamic_residual_recon_module.SAR76DynamicResidualReconModule
+
+optimizer:
+  _target_: torch.optim.Adam
+  _partial_: true
+  lr: 0.0007
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.StepLR
+  _partial_: true
+  step_size: 1
+  gamma: 0.5
+
+net:
+  _target_: src.models.components.sar76_dynamic_residual_recon.SAR76DynamicResidualRecon
+  input_size: ${data.input_size}
+  window_size: ${data.window_size}
+  model_size: 512
+  num_layers: 3
+  num_heads: 8
+  num_patches: 2
+  detector_size: 64
+  dropout: 0.1
+  is_diagnoal_masked: false
+  static_rank: 8
+  rho: 1.0
+  residual_hidden_size: 64
+
+recon_weight: 1.0
+residual_weight: 100.0
+cohesion_weight: 1.0
+sparse_weight: 0.1
+
+compile: false
+dataset: ${data.dataset}
+output_dir: ${paths.output_dir}

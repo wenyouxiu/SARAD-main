@@ -1,0 +1,12 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_bg_value_gate
+
+tags: ["sar76_bg_value_gate"]
+
+logger:
+  wandb:
+    project: "sar76_bg_value_gate"
+
+task_name: "sar76_bg_value_gate"

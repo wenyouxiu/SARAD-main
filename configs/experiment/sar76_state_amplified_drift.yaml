@@ -1,0 +1,8 @@
+# @package _global_
+
+defaults:
+  - override /model: sar76_state_amplified_drift
+
+tags: ["sar76_state_amplified_drift"]
+
+task_name: "sar76_state_amplified_drift"
